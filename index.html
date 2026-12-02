@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>어디감 · 지원서 무료 진단</title>
+  <meta name="description" content="공고 1건과 이력서를 보내면, 지원서에서 무엇부터 고칠지 우선순위를 알려 드리는 무료 진단 서비스">
+
+  <!-- ===== 3회차 수업에서 채울 자리 =====
+       1) GA4 추적 코드(gtag.js)를 여기 붙여 넣는다.
+       2) 메타 픽셀 기본 코드를 여기 붙여 넣는다.
+       ===================================== -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f7fb;
+      --text: #161b26;
+      --muted: #5b6474;
+      --line: #e3e7ef;
+      --accent: #2f5bea;
+      --accent-ink: #ffffff;
+      --accent-soft: #e9efff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header.top { border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .btn {
+      display: inline-block; border: 0; cursor: pointer;
+      background: var(--accent); color: var(--accent-ink);
+      font: inherit; font-weight: 700; text-decoration: none;
+      padding: 14px 22px; border-radius: 10px;
+    }
+    .btn.small { padding: 8px 14px; font-size: 14px; }
+    .btn:hover { filter: brightness(1.08); }
+
+    .hero { padding: 72px 0 56px; }
+    .eyebrow { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; padding: 4px 10px; border-radius: 999px; }
+    .hero h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.25; letter-spacing: -0.03em; margin: 18px 0 16px; }
+    .hero p.lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 620px; }
+    .hero .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+    section { padding: 56px 0; }
+    section.soft { background: var(--bg-soft); }
+    h2 { font-size: clamp(24px, 3.6vw, 32px); letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 14px; margin-bottom: 10px; }
+
+    .sample { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; max-width: 640px; }
+    .sample .tag { font-size: 13px; color: var(--muted); }
+    .sample ol { margin: 12px 0 0; padding-left: 20px; }
+    .sample li { margin-bottom: 10px; }
+    .sample li b { display: block; }
+    .sample li span { color: var(--muted); font-size: 15px; }
+
+    .who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .who ul { margin: 0; padding-left: 20px; }
+    .who li { margin-bottom: 6px; }
+
+    .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+    .faq summary { cursor: pointer; font-weight: 700; }
+    .faq details p { color: var(--muted); margin: 10px 0 0; }
+
+    form { display: grid; gap: 14px; max-width: 560px; }
+    label { font-weight: 700; font-size: 15px; display: grid; gap: 6px; }
+    label small { font-weight: 400; color: var(--muted); }
+    input, select, textarea {
+      font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); width: 100%;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .check { font-weight: 400; display: flex; gap: 8px; align-items: flex-start; }
+    .check input { width: auto; margin-top: 5px; }
+    .done { display: none; background: var(--accent-soft); border-radius: var(--radius); padding: 20px; max-width: 560px; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 720px) {
+      .grid3, .who { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 40px; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <div class="logo">어디<span>감</span></div>
+      <a class="btn small" href="#apply" data-cta="header">무료 진단 신청</a>
+    </div>
+  </header>
+
+  <!-- 1. 첫 화면 (3초 테스트 대상) -->
+  <main>
+    <div class="hero wrap">
+      <span class="eyebrow">PM/PO 지원서 무료 진단</span>
+      <h1>합격률 점수 말고,<br>무엇부터 고칠지</h1>
+      <p class="lead">지원한 공고 1건과 그때 낸 이력서를 보내 주세요. 그 공고 기준으로 지원서의 약한 곳과 고칠 순서를 정리해 보내 드려요.</p>
+      <a class="btn" href="#apply" data-cta="hero">무료로 진단받기</a>
+      <p class="note">점수나 합격 확률은 드리지 않아요. 고칠 순서를 드려요.</p>
+    </div>
+
+    <!-- 2. 문제 공감 -->
+    <section class="soft">
+      <div class="wrap">
+        <h2>서류에서 계속 떨어지는데, 이유를 모르겠다면</h2>
+        <p class="sub">이런 상황이라면 이 진단이 필요해요.</p>
+        <div class="grid3">
+          <div class="card">
+            <h3>떨어진 이유를 알 수 없어요</h3>
+            <p>결과 메일에는 사유가 없어요. 다음 지원서에서 뭘 바꿔야 할지 감으로 정하게 돼요.</p>
+          </div>
+          <div class="card">
+            <h3>점수만 받아서는 못 고쳐요</h3>
+            <p>"적합도 62점"을 받아도 어느 문장부터 손대야 하는지는 여전히 모르겠어요.</p>
+          </div>
+          <div class="card">
+            <h3>다른 직무 경험이 통할지 몰라요</h3>
+            <p>개발·운영·영업 경험을 PM/PO 언어로 어떻게 옮겨야 하는지 확신이 없어요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 진행 방식 -->
+    <section>
+      <div class="wrap">
+        <h2>이렇게 진행돼요</h2>
+        <p class="sub">신청은 5분이면 끝나요.</p>
+        <div class="grid3">
+          <div class="card">
+            <div class="num">1</div>
+            <h3>공고 1건 + 이력서</h3>
+            <p>이미 지원했던 공고 링크와, 그때 실제로 낸 이력서를 보내 주세요.</p>
+          </div>
+          <div class="card">
+            <div class="num">2</div>
+            <h3>공고 기준으로 대조</h3>
+            <p>공고가 요구하는 것과 지원서에 드러난 것을 하나씩 맞춰 봐요.</p>
+          </div>
+          <div class="card">
+            <div class="num">3</div>
+            <h3>고칠 순서 받기</h3>
+            <p>무엇부터 고치면 좋을지 우선순위로 정리해 메일로 보내 드려요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 결과 예시 -->
+    <section class="soft">
+      <div class="wrap">
+        <h2>받게 될 결과는 이런 모양이에요</h2>
+        <p class="sub">아래는 이해를 돕기 위한 예시예요.</p>
+        <div class="sample">
+          <div class="tag">예시 · 서비스 기획(PM) 신입 공고 / 개발 경력 2년 지원자</div>
+          <ol>
+            <li><b>1순위: 요구 역량 "데이터 기반 의사결정"이 지원서에 안 보여요</b><span>프로젝트 설명에 결정 근거가 된 숫자를 한 줄씩 넣어 보세요.</span></li>
+            <li><b>2순위: 개발 경험이 '구현'으로만 쓰여 있어요</b><span>무엇을 만들었는지보다, 왜 그걸 만들기로 했는지를 앞에 두세요.</span></li>
+            <li><b>3순위: 첫 문단이 공고 키워드와 멀어요</b><span>공고의 주요 업무 두 가지와 내 경험을 연결하는 문장으로 시작해 보세요.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 대상 -->
+    <section>
+      <div class="wrap">
+        <h2>이런 분께 맞아요</h2>
+        <div class="who">
+          <div class="card">
+            <h3>추천해요</h3>
+            <ul>
+              <li>다른 직무에서 PM/PO로 옮기려는 분</li>
+              <li>서류를 여러 번 냈는데 합격률이 낮은 분</li>
+              <li>다음 지원 전에 고칠 곳을 정하고 싶은 분</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>이건 해 드리지 않아요</h3>
+            <ul>
+              <li>기업의 실제 탈락 사유 확인</li>
+              <li>합격 보장, 합격 확률 점수</li>
+              <li>지원서 대필</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="soft faq">
+      <div class="wrap">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>정말 무료인가요?</summary>
+          <p>네. 지금은 서비스를 다듬는 시범 운영 기간이라 진단을 무료로 드려요. 결제 정보는 받지 않아요.</p>
+        </details>
+        <details>
+          <summary>결과는 언제 받나요?</summary>
+          <p>신청 순서대로 진행해 영업일 기준 [N]일 안에 메일로 보내 드려요. 신청이 몰리면 접수를 잠시 멈출 수 있어요.</p>
+        </details>
+        <details>
+          <summary>이 진단으로 실제 탈락 사유를 알 수 있나요?</summary>
+          <p>아니요. 기업의 내부 평가는 알 수 없어요. 공고 내용과 지원서를 대조해, 지원서에서 보완하면 좋을 지점을 알려 드리는 거예요.</p>
+        </details>
+        <details>
+          <summary>제 이력서는 어떻게 처리되나요?</summary>
+          <p>진단에만 쓰고, 진단에 필요한 범위에서 AI 분석 도구를 사용해요. 결과 발송 후 [N]일이 지나면 삭제해요. 자세한 내용은 신청서의 개인정보 안내를 확인해 주세요.</p>
+        </details>
+        <details>
+          <summary>서류를 고친 뒤 다시 받아 볼 수 있나요?</summary>
+          <p>네. 고친 서류와 다음에 지원할 공고(또는 같은 공고)로 다시 신청하시면 재진단해 드려요.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. 신청 폼 -->
+    <section id="apply">
+      <div class="wrap">
+        <h2>무료 진단 신청</h2>
+        <p class="sub">처음 신청이면 이미 지원한 공고와 그때 낸 이력서를, 재진단이면 다음 공고와 고친 서류를 보내 주세요.</p>
+
+        <!-- TODO: action을 실제 폼 수신 주소(예: Formspree, Tally 등)로 바꾼다. 지금은 화면 확인용이라 전송되지 않는다. -->
+        <form id="applyForm" action="#" method="post" enctype="multipart/form-data">
+          <label>이메일 <small>결과를 받을 주소</small>
+            <input type="email" name="email" required placeholder="you@example.com">
+          </label>
+          <label>신청 종류
+            <select name="type" required>
+              <option value="first">처음 진단</option>
+              <option value="re">재진단 (고친 서류)</option>
+            </select>
+          </label>
+          <label>공고 링크
+            <input type="url" name="job_url" required placeholder="https://">
+          </label>
+          <label>이력서 파일 <small>PDF 권장</small>
+            <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+          </label>
+          <label>이전·현재 직무
+            <input type="text" name="current_role" placeholder="예: 백엔드 개발 2년">
+          </label>
+          <label>준비 중인 직무
+            <input type="text" name="target_role" placeholder="예: 서비스 기획(PM)">
+          </label>
+          <label>궁금한 점 <small>선택</small>
+            <textarea name="memo" placeholder="특히 봐 줬으면 하는 부분이 있으면 적어 주세요."></textarea>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="privacy" required>
+            <span>진단을 위해 이메일과 제출 서류를 수집·이용하고, 진단 과정에서 AI 분석 도구를 사용하는 데 동의합니다. 서류는 결과 발송 후 [N]일 뒤 삭제됩니다.</span>
+          </label>
+          <button class="btn" type="submit">신청하기</button>
+        </form>
+
+        <div class="done" id="applyDone">
+          <b>신청이 접수됐어요.</b>
+          <p style="margin:6px 0 0">결과는 입력하신 이메일로 보내 드릴게요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      어디감 · 지원서 무료 진단 (시범 운영)<br>
+      문의: [문의 이메일]
+    </div>
+  </footer>
+
+  <script>
+    // 전환 이벤트 자리
+    // - apply_start: 신청 폼에 처음 입력을 시작한 순간 (1Pager: 신청 시작)
+    // - apply_complete: 신청 제출 완료 (1Pager: 신청 완료)
+    // 3회차에 GA4·메타 픽셀을 붙이면 track() 안에서 gtag / fbq 를 부른다.
+    function track(name) {
+      if (typeof gtag === "function") gtag("event", name);
+      if (typeof fbq === "function") fbq("trackCustom", name);
+      console.log("[track]", name);
+    }
+
+    const form = document.getElementById("applyForm");
+    let started = false;
+    form.addEventListener("focusin", () => {
+      if (!started) { started = true; track("apply_start"); }
+    });
+
+    form.addEventListener("submit", (e) => {
+      // TODO: 실제 수신 주소를 연결하면 이 preventDefault 를 빼거나 fetch 전송으로 바꾼다.
+      e.preventDefault();
+      track("apply_complete");
+      form.style.display = "none";
+      document.getElementById("applyDone").style.display = "block";
+    });
+
+    document.querySelectorAll("[data-cta]").forEach((a) =>
+      a.addEventListener("click", () => track("cta_click_" + a.dataset.cta))
+    );
+  </script>
+</body>
+</html>
